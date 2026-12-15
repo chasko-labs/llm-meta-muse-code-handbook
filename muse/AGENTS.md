@@ -30,9 +30,9 @@ muse reads this file as its global rule file. The shared rules match `~/.kiro/AG
 
 - Branch as `agent/<yyyymmdd>-<slug>`. Commit with a conventional prefix (feat, fix, docs, chore, test). The body says why.
 - Let the repo pre-commit hook format staged files. Never run a full-tree format script (for example `npm run format`) before a commit: it rewrites unrelated files. Never use `--no-verify`. A failing hook gets fixed, then the commit is made again.
-- Push with `git push -u origin <branch>`. Never push to main or master. Never force push. Never delete a remote branch by hand.
+- Push the branch with `git push -u origin <branch>`. Git is not gated by any hook: clean up merged and stray branches with `~/.kiro/bin/prune-merged`.
 - A pushed branch gets a pr in the same session. The pr body lists the change, the verification, and a link to STATUS.md.
-- Merge only with `bin/muse-merge-reviewed <pr>` from the muse home checkout. It squash-merges only when a review-diff PASS exists for the head. `gh pr merge` is denied by the floor. With no PASS, leave the pr open and report.
+- Merge with `~/.kiro/bin/merge-reviewed <pr>`, cwd at the repo. For changes to hooks, settings or a deploy, run `~/.kiro/bin/bedrock-review <pr>` first and fix what it finds.
 - No hosted ci: never create codepipeline, codebuild or github actions. Tests run in the repo pre-push hook.
 
 ## deploy
