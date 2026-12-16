@@ -36,17 +36,19 @@
 
 ## collectives (sibling CLIs on same host)
 
-| Collective    | CLI         | Repo                                         |
-| ------------- | ----------- | -------------------------------------------- |
-| haunting      | kiro-cli    | `BryanChasko/haunting-kiro-cli`              |
-| shannon       | claude-code | `BryanChasko/shannon-claude-code-cli`        |
-| gander        | goose-cli   | `BryanChasko/gander-goose-cli`               |
-| splintercells | deepagents  | `BryanChasko/splintercells-deep-agents-cli`  |
-| mujallad      | codex-cli   | `BryanChasko/mujallad-codex-cli`             |
-| ibeji         | gemini-cli  | `BryanChasko/ibeji-gemini-cli`               |
-| muse          | muse-code   | this repo (`chasko-labs/muse-code-handbook`) |
+| Collective  | CLI                | Repo                                                                 |
+| ----------- | ------------------ | -------------------------------------------------------------------- |
+| haunting    | kiro-cli           | `BryanChasko/haunting-kiro-cli`                                      |
+| shannon     | claude-code        | `BryanChasko/shannon-claude-code-cli`                                |
+| gander      | goose-cli          | `BryanChasko/gander-goose-cli`                                       |
+| heraldstack | deepagents (dcode) | `chasko-labs/langchain-heraldstack`, `chasko-labs/bryanchasko-bench` |
+| mujallad    | codex-cli          | `BryanChasko/mujallad-codex-cli`                                     |
+| ibeji       | gemini-cli         | `BryanChasko/ibeji-gemini-cli`                                       |
+| muse        | muse-code          | this repo (`chasko-labs/muse-code-handbook`)                         |
 
 Each collective has its own `~/.<cli>/skills` and `~/.config/<cli>/` tree. Shadow warnings arise when the same skill is installed in multiple trees.
+
+The former splintercells collective name was retired 2026-12-16 when its tree split into the two repos in the heraldstack row. One residue stays outside this repo: `~/.deepagents/config.toml` carries a stale `[mcp_trust.projects]` entry for the deleted clone path `/home/bryanchasko/code/heraldstack/splintercells-deep-agents-cli`. That file is dcode runtime state, not tracked here, so removal is the apply step after this merges: delete that one line (the entry is inert once the path is gone; confirming hash: sha256:8e935b87eff4765f903f2c7424d03aa671747692bc37c7e0391f0a521006779e).
 
 ## SSN / PHI note
 
